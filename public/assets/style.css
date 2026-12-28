@@ -148,7 +148,7 @@ ul { margin: 0; padding: 0; list-style: none; }
 .section { padding-block: clamp(64px, 9vw, 128px); }
 .section--mist { background: var(--mist); }
 .section__head { display: grid; gap: 16px; margin-bottom: clamp(32px, 4vw, 56px); }
-.section__head h2, .about h2 { margin: 0; max-width: 15em; color: var(--navy); font-size: clamp(2rem, 4.4vw, 4rem); font-weight: 900; line-height: 1.02; letter-spacing: -.03em; text-wrap: balance; }
+.section__head h2, .about h2, .reviews h2 { margin: 0; max-width: 15em; color: var(--navy); font-size: clamp(2rem, 4.4vw, 4rem); font-weight: 900; line-height: 1.02; letter-spacing: -.03em; text-wrap: balance; }
 .section__head p { margin: 0; max-width: 40ch; font-size: 1.125rem; }
 @media (min-width: 900px) { .section__head { grid-template-columns: 1fr auto; align-items: end; column-gap: 48px; } }
 
@@ -179,6 +179,23 @@ ul { margin: 0; padding: 0; list-style: none; }
 .about p { margin: 0 0 16px; max-width: 52ch; }
 .about .btn { margin-top: 16px; }
 @media (min-width: 1024px) { .about { grid-template-columns: 1.35fr 1fr; align-items: center; gap: clamp(48px, 5vw, 80px); } }
+
+/* Bewertungen */
+.reviews { display: grid; gap: 40px; }
+.reviews__head p { margin: 20px 0 12px; max-width: 38ch; }
+.reviews h2 { font-size: clamp(2rem, 3.6vw, 3.25rem); }
+.reviews .trust__link { margin-left: 0; }
+.review { padding-block: 32px; border-top: 1px solid var(--line); }
+.review:last-child { padding-bottom: 0; }
+.review__stars { display: block; width: 136px; height: 24px; }
+.review blockquote { margin: 16px 0 20px; color: var(--navy); font-size: clamp(1.25rem, 2vw, 1.75rem); font-weight: 600; line-height: 1.35; letter-spacing: -.01em; text-wrap: pretty; }
+.review__by { display: flex; align-items: center; gap: 14px; margin: 0; font-size: 1rem; line-height: 1.4; }
+.review__by svg { flex: none; width: 28px; height: 28px; }
+@media (min-width: 1024px) {
+  .reviews { grid-template-columns: 1fr 1.35fr; gap: clamp(48px, 7vw, 112px); }
+  .reviews__head { position: sticky; top: calc(var(--nav-h) + 48px); align-self: start; }
+  .review:first-child { padding-top: 0; border-top: 0; }
+}
 
 /* Mobile Anrufleiste */
 .callbar { display: none; }
