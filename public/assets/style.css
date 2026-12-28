@@ -137,7 +137,7 @@ ul { margin: 0; padding: 0; list-style: none; }
   .trust__google { width: 38px; height: 38px; }
   .trust__score { font-size: 3rem; }
   .trust__detail { flex: 1 1 0; min-width: 136px; }
-  .trust__link { flex-basis: 100%; }
+  .trust__row .trust__link { flex-basis: 100%; }
 }
 @media (min-width: 700px) {
   .trust__row { padding-block: 36px; }
@@ -248,6 +248,28 @@ ul { margin: 0; padding: 0; list-style: none; }
 }
 @media (min-width: 1024px) { .contact { grid-template-columns: 1.35fr 1fr; gap: clamp(56px, 7vw, 112px); } .contact__info { padding-top: 6px; } }
 
+/* Footer */
+.footer { padding-block: clamp(56px, 7vw, 96px) 28px; background: var(--navy); color: var(--white); }
+.footer__top { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; }
+.footer address { grid-column: 1 / -1; }
+.footer address { font-style: normal; line-height: 1.8; }
+.footer a { text-decoration-color: rgb(255 255 255 / .45); text-underline-offset: 4px; }
+.footer :focus-visible { outline-color: var(--white); }
+.footer li a { display: inline-flex; align-items: center; min-height: 40px; }
+.footer__name { container-type: inline-size; margin: clamp(40px, 6vw, 80px) 0 24px; }
+.footer__name span { display: block; margin-left: -.04em; font-size: 13.7cqi; font-weight: 900; line-height: .8; letter-spacing: -.03em; white-space: nowrap; }
+.footer__name b { font-weight: inherit; color: #4aa9e0; }
+.footer__end { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 32px; padding-top: 20px; border-top: 1px solid rgb(255 255 255 / .25); font-size: .9375rem; }
+.footer__end p { margin: 0; }
+mark { background: #ffe08a; color: var(--ink); padding-inline: 4px; }
+@media (min-width: 900px) { .footer__top { grid-template-columns: 1fr auto auto; gap: 96px; } .footer address { grid-column: auto; } }
+
+/* Rechtliche Seiten */
+.legal > * { max-width: 68ch; }
+.legal h1 { margin: 0 0 32px; color: var(--navy); font-size: clamp(2rem, 5vw, 4rem); font-weight: 900; line-height: 1.05; letter-spacing: -.03em; overflow-wrap: anywhere; hyphens: auto; }
+.legal h2 { margin: 40px 0 8px; color: var(--navy); font-size: 1.375rem; font-weight: 800; }
+.legal p { margin: 0 0 12px; }
+
 /* Mobile Anrufleiste */
 .callbar { display: none; }
 @media (max-width: 1023px) {
@@ -258,6 +280,7 @@ ul { margin: 0; padding: 0; list-style: none; }
 
 @media (hover: hover) {
   .btn:hover:not(:active) { transform: translate(-3px, -3px); box-shadow: 4px 4px 0 var(--navy), 8px 8px 0 var(--logo-light); }
+  .footer a:hover { text-decoration-color: currentColor; }
   .faq summary:hover h3 { color: var(--logo-light); }
   .card__link:hover span { transform: translateX(6px); }
   .trust__link:hover { color: var(--logo-light); }
