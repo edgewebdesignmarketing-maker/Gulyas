@@ -38,7 +38,7 @@ ul { margin: 0; padding: 0; list-style: none; }
   min-height: 48px; padding: 8px 24px;
   border: 2px solid var(--navy); border-radius: 999px;
   background: var(--brick); color: var(--white);
-  font-size: 1.1875rem; font-weight: 700; line-height: 1.2; text-decoration: none; white-space: nowrap;
+  font-family: inherit; font-size: 1.1875rem; font-weight: 700; line-height: 1.2; text-decoration: none; white-space: nowrap; cursor: pointer;
   transition: transform .25s var(--ease), box-shadow .25s var(--ease);
 }
 .btn:active { transform: translate(0, 0); box-shadow: none; }
@@ -148,7 +148,7 @@ ul { margin: 0; padding: 0; list-style: none; }
 .section { padding-block: clamp(64px, 9vw, 128px); }
 .section--mist { background: var(--mist); }
 .section__head { display: grid; gap: 16px; margin-bottom: clamp(32px, 4vw, 56px); }
-.section__head h2, .about h2, .reviews h2 { margin: 0; max-width: 15em; color: var(--navy); font-size: clamp(2rem, 4.4vw, 4rem); font-weight: 900; line-height: 1.02; letter-spacing: -.03em; text-wrap: balance; }
+.section__head h2, .about h2, .reviews h2, .contact h2 { margin: 0; max-width: 15em; color: var(--navy); font-size: clamp(2rem, 4.4vw, 4rem); font-weight: 900; line-height: 1.02; letter-spacing: -.03em; text-wrap: balance; }
 .section__head p { margin: 0; max-width: 40ch; font-size: 1.125rem; }
 @media (min-width: 900px) { .section__head { grid-template-columns: 1fr auto; align-items: end; column-gap: 48px; } }
 
@@ -210,6 +210,43 @@ ul { margin: 0; padding: 0; list-style: none; }
 .faq__icon::after { transform: rotate(90deg); }
 [open] > summary .faq__icon::after { transform: rotate(0); }
 @media (min-width: 1024px) { .faq__item p { margin-left: 42%; padding-right: 64px; } }
+
+/* Kontakt */
+.contact { display: grid; gap: 56px; }
+.contact h2 { font-size: clamp(2rem, 3.6vw, 3.25rem); }
+.contact__lead { margin: 20px 0 32px; max-width: 46ch; }
+.form { display: grid; gap: 20px; }
+.field label { display: block; margin-bottom: 8px; color: var(--navy); font-weight: 700; }
+.field label span { font-weight: 400; color: var(--zinc); }
+.field input, .field select, .field textarea {
+  width: 100%; min-height: 54px; padding: 12px 16px; border: 1px solid var(--zinc); border-radius: 0;
+  background: var(--white); color: var(--ink); font: inherit;
+}
+.field textarea { display: block; resize: vertical; }
+.field ::placeholder { color: var(--zinc); opacity: 1; }
+.field :focus-visible { outline-offset: 0; border-color: var(--logo-light); }
+.field ::file-selector-button { margin-right: 16px; padding: 4px 16px; border: 1px solid var(--navy); border-radius: 999px; background: var(--white); color: var(--navy); font: inherit; font-weight: 600; cursor: pointer; }
+.form__end { display: grid; justify-items: start; gap: 16px; }
+.form__end p { margin: 0; max-width: 52ch; font-size: .9375rem; }
+.form__status { margin: 0; }
+.form__status:not(:empty) { padding: 18px 20px; background: var(--navy); color: var(--white); font-weight: 600; }
+.contact__phone { display: inline-block; color: var(--navy); font-size: clamp(1.875rem, 3vw, 2.625rem); font-weight: 900; line-height: 1.1; letter-spacing: -.03em; text-decoration-color: var(--brick); text-decoration-thickness: 4px; text-underline-offset: 8px; white-space: nowrap; }
+.contact address { margin-top: 28px; font-style: normal; }
+.contact address strong { display: inline-block; max-width: 24em; line-height: 1.4; }
+.hours { margin: 24px 0 32px; }
+.hours div { display: flex; justify-content: space-between; gap: 16px; padding-block: 12px; border-top: 1px solid var(--line); }
+.hours div:last-child { border-bottom: 1px solid var(--line); }
+.hours dt { font-weight: 700; }
+.hours dd { margin: 0; }
+.map { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px; min-height: 320px; padding: 24px; background: var(--mist); text-align: center; }
+.map p { margin: 0; max-width: 30ch; }
+.map iframe { align-self: stretch; flex: 1; width: 100%; min-height: 320px; border: 0; }
+.map.is-loaded { padding: 0; }
+@media (min-width: 640px) {
+  .form { grid-template-columns: 1fr 1fr; }
+  .field--wide, .form__end, .form__status { grid-column: 1 / -1; }
+}
+@media (min-width: 1024px) { .contact { grid-template-columns: 1.35fr 1fr; gap: clamp(56px, 7vw, 112px); } .contact__info { padding-top: 6px; } }
 
 /* Mobile Anrufleiste */
 .callbar { display: none; }

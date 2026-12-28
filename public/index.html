@@ -75,6 +75,84 @@
  ]
 }
 </script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "RoofingContractor",
+ "name": "M. Gulyas - H. Heigl Dachdeckerei & Bauspenglerei GmbH",
+ "url": "https://www.gulyas-heigl.at/",
+ "telephone": "+43 664 2879237",
+ "email": "office@gulyas-heigl.at",
+ "image": "https://www.gulyas-heigl.at/assets/img/blechdach-wien-1600.webp",
+ "address": {
+  "@type": "PostalAddress",
+  "streetAddress": "Baumgasse 15",
+  "postalCode": "1030",
+  "addressLocality": "Wien",
+  "addressCountry": "AT"
+ },
+ "areaServed": {
+  "@type": "City",
+  "name": "Wien"
+ },
+ "openingHoursSpecification": [
+  {
+   "@type": "OpeningHoursSpecification",
+   "dayOfWeek": "Monday",
+   "opens": "07:00",
+   "closes": "12:00"
+  },
+  {
+   "@type": "OpeningHoursSpecification",
+   "dayOfWeek": "Tuesday",
+   "opens": "07:00",
+   "closes": "12:00"
+  },
+  {
+   "@type": "OpeningHoursSpecification",
+   "dayOfWeek": "Wednesday",
+   "opens": "07:00",
+   "closes": "12:00"
+  },
+  {
+   "@type": "OpeningHoursSpecification",
+   "dayOfWeek": "Thursday",
+   "opens": "07:00",
+   "closes": "12:00"
+  },
+  {
+   "@type": "OpeningHoursSpecification",
+   "dayOfWeek": "Friday",
+   "opens": "07:00",
+   "closes": "12:00"
+  },
+  {
+   "@type": "OpeningHoursSpecification",
+   "dayOfWeek": "Monday",
+   "opens": "12:30",
+   "closes": "16:00"
+  },
+  {
+   "@type": "OpeningHoursSpecification",
+   "dayOfWeek": "Tuesday",
+   "opens": "12:30",
+   "closes": "16:00"
+  },
+  {
+   "@type": "OpeningHoursSpecification",
+   "dayOfWeek": "Wednesday",
+   "opens": "12:30",
+   "closes": "16:00"
+  },
+  {
+   "@type": "OpeningHoursSpecification",
+   "dayOfWeek": "Thursday",
+   "opens": "12:30",
+   "closes": "16:00"
+  }
+ ]
+}
+</script>
 </head>
 <body>
 <a class="skip" href="#inhalt">Zum Inhalt springen</a>
@@ -259,6 +337,65 @@
           <summary><h3>Arbeiten Sie in ganz Wien?</h3><span class="faq__icon" aria-hidden="true"></span></summary>
           <p>Ja, wir arbeiten in allen Wiener Bezirken. Unser Betrieb ist in der Baumgasse 15 im 3. Bezirk, Landstraße.</p>
         </details>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="kontakt">
+    <div class="wrap contact">
+      <div>
+        <h2>Angebot für Ihr Dach in Wien anfordern</h2>
+        <p class="contact__lead">Beschreiben Sie kurz, worum es geht. Ein Foto hilft uns bei der ersten Einschätzung.</p>
+        <!-- TODO: Formular ist noch nicht mit einem Versand verbunden (siehe main.js) -->
+        <form class="form" method="post">
+          <div class="field">
+            <label for="name">Name</label>
+            <input id="name" name="name" type="text" autocomplete="name" required>
+          </div>
+          <div class="field">
+            <label for="telefon">Telefon</label>
+            <input id="telefon" name="telefon" type="tel" autocomplete="tel" required>
+          </div>
+          <div class="field">
+            <label for="ort">PLZ und Ort</label>
+            <input id="ort" name="ort" type="text" autocomplete="postal-code" placeholder="z. B. 1030 Wien" required>
+          </div>
+          <div class="field">
+            <label for="arbeit">Art der Arbeit</label>
+            <select id="arbeit" name="arbeit" required><option value="">Bitte wählen</option><option>Dachreparatur &amp; Wartung</option><option>Dachsanierung</option><option>Dachdeckung</option><option>Bauspenglerei</option><option>Dachfenster</option><option>Flachdach &amp; Terrasse</option><option>Etwas anderes</option></select>
+          </div>
+          <div class="field field--wide">
+            <label for="nachricht">Nachricht</label>
+            <textarea id="nachricht" name="nachricht" rows="5" required></textarea>
+          </div>
+          <div class="field field--wide">
+            <label for="fotos">Fotos vom Dach <span>(optional)</span></label>
+            <input id="fotos" name="fotos" type="file" accept="image/*" multiple>
+          </div>
+          <div class="form__end">
+            <button class="btn" type="submit">Angebot anfordern</button>
+            <p>Wir verwenden Ihre Angaben nur für Ihre Anfrage. Mehr dazu in der <a href="/datenschutz.html">Datenschutzerklärung</a>.</p>
+          </div>
+          <p class="form__status" role="status"></p>
+        </form>
+      </div>
+      <div class="contact__info">
+        <a class="contact__phone" href="tel:+436642879237">+43 664 2879237</a>
+        <address>
+          <strong>M. Gulyas - H. Heigl Dachdeckerei &amp; Bauspenglerei GmbH</strong><br>
+          Baumgasse 15<br>1030 Wien, Österreich<br>
+          <!-- TODO: E-Mail und Bürozeiten vom Kunden bestätigen lassen (Quelle: herold.at), auch im Schema oben -->
+          <a href="mailto:office@gulyas-heigl.at">office@gulyas-heigl.at</a>
+        </address>
+        <dl class="hours">
+          <div><dt>Mo bis Do</dt><dd>7:00–12:00, 12:30–16:00</dd></div>
+          <div><dt>Freitag</dt><dd>7:00–12:00</dd></div>
+        </dl>
+        <div class="map" data-src="https://www.google.com/maps?q=M.+Gulyas+-+H.+Heigl+Dachdeckerei+%26+Bauspenglerei+GmbH%2C+Baumgasse+15%2C+1030+Wien&amp;hl=de&amp;output=embed">
+          <p>Beim Laden der Karte werden Daten an Google übertragen.</p>
+          <button class="btn btn--light" type="button">Karte laden</button>
+          <a href="https://www.google.com/maps/dir/?api=1&amp;destination=M.+Gulyas+-+H.+Heigl+Dachdeckerei+%26+Bauspenglerei+GmbH%2C+Baumgasse+15%2C+1030+Wien" target="_blank" rel="noopener">Route in Google Maps</a>
+        </div>
       </div>
     </div>
   </section>

@@ -71,3 +71,20 @@ if (document.documentElement.classList.contains('motion')) {
   new ResizeObserver(measure).observe(stage);
   measure();
 }
+
+// Karte erst nach Klick laden (DSGVO)
+const map = document.querySelector('.map');
+map.querySelector('button').addEventListener('click', () => {
+  const frame = document.createElement('iframe');
+  frame.src = map.dataset.src;
+  frame.title = 'Karte: Gulyas-Heigl, Baumgasse 15, 1030 Wien';
+  map.replaceChildren(frame);
+  map.classList.add('is-loaded');
+});
+
+// TODO: Versand anbinden. Bis dahin wird nichts gesendet, und das sagen wir auch.
+document.querySelector('.form').addEventListener('submit', (e) => {
+  e.preventDefault();
+  e.target.querySelector('.form__status').textContent =
+    'Das Formular ist noch nicht aktiv, Ihre Anfrage wurde nicht gesendet. Bitte rufen Sie uns an: +43 664 2879237.';
+});
