@@ -6,6 +6,7 @@
 <title>Dachdecker &amp; Spengler Wien | Gulyas-Heigl, 1030 Wien</title>
 <meta name="description" content="Dachdeckerei und Bauspenglerei in Wien Landstraße: Dachdeckung, Dachsanierung, Flachdach und Spenglerarbeiten aus einer Hand. Jetzt anrufen: +43 664 2879237.">
 <meta name="theme-color" content="#16324F">
+<script>if(matchMedia('(prefers-reduced-motion: no-preference) and (min-height: 500px)').matches)document.documentElement.classList.add('motion')</script>
 <link rel="preload" href="/assets/fonts/libre-franklin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/style.css">
 <script src="/assets/main.js" defer></script>
@@ -35,10 +36,26 @@
 </header>
 
 <main id="inhalt">
-  <!-- Abschnitt 2 (Hero): vorerst nur die H1, Kreis-Animation folgt -->
+  <!-- Hero: Kreis öffnet sich beim Scrollen und zeigt das Dach (main.js) -->
   <section class="hero">
-    <div class="wrap">
-      <h1 class="hero__title"><span class="tone-dark">Dachdecker &amp;</span> <span class="tone-light">Spengler in&nbsp;Wien.</span></h1>
+    <div class="hero__stage">
+      <div class="wrap hero__content">
+        <div class="hero__head">
+          <h1 class="hero__title"><span class="tone-dark">Dachdecker &amp;</span> <span class="tone-light">Spengler in&nbsp;Wien.</span></h1>
+          <span class="hero__peek" aria-hidden="true"></span>
+        </div>
+        <h2 class="hero__sub">Dachsanierung, Flachdach und Blechdach aus einer Hand.</h2>
+        <div class="hero__side">
+          <p>Ihre Dachdeckerei und Bauspenglerei in Wien Landstraße. Wir decken, dichten und reparieren für Hausbesitzer in ganz Wien.</p>
+          <div class="hero__actions">
+            <a class="btn hero__call" href="tel:+436642879237">Jetzt anrufen</a>
+            <a class="btn btn--light" href="#kontakt">Angebot anfordern</a>
+          </div>
+        </div>
+      </div>
+      <div class="hero__reveal">
+        <img src="/assets/img/blechdach-wien-1600.webp" srcset="/assets/img/blechdach-wien-1000.webp 1000w, /assets/img/blechdach-wien-1600.webp 1600w" sizes="(max-aspect-ratio: 4/3) 134vh, 100vw" width="1600" height="1200" alt="Neues Blechdach mit Dachfenstern und bekiestem Flachdach in Wien, ausgeführt von Gulyas-Heigl">
+      </div>
     </div>
   </section>
 </main>

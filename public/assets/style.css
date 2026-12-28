@@ -16,7 +16,8 @@
   --brick: #d95d39;
   --line: #d8dee3;
   --gutter: clamp(20px, 5vw, 72px);
-  --nav-h: 72px;
+  --nav-h: 73px;
+  --bar-h: 77px;
   --ease: cubic-bezier(.2, .7, .2, 1);
 }
 
@@ -44,7 +45,7 @@ ul { margin: 0; padding: 0; list-style: none; }
 
 /* Navigation */
 .nav { position: sticky; top: 0; z-index: 20; background: var(--white); border-bottom: 1px solid var(--line); }
-.nav__bar { display: flex; align-items: center; justify-content: space-between; min-height: var(--nav-h); }
+.nav__bar { display: flex; align-items: center; justify-content: space-between; min-height: calc(var(--nav-h) - 1px); }
 .nav__logo img { width: 134px; }
 .nav__links a { text-decoration: none; font-weight: 600; }
 
@@ -74,7 +75,7 @@ ul { margin: 0; padding: 0; list-style: none; }
 }
 
 @media (min-width: 1024px) {
-  :root { --nav-h: 88px; }
+  :root { --nav-h: 89px; --bar-h: 0px; }
   .nav__logo img { width: 150px; }
   .nav__toggle { display: none; }
   .nav__menu { display: flex; align-items: center; gap: clamp(24px, 3vw, 48px); }
@@ -83,13 +84,45 @@ ul { margin: 0; padding: 0; list-style: none; }
   .nav__links a::before { content: ""; width: 6px; height: 6px; margin-right: 10px; background: var(--logo-light); transition: transform .25s var(--ease), background-color .25s; }
 }
 
-/* Hero (nur H1) */
-.hero { padding-block: clamp(40px, 7vw, 96px); }
-.hero__title { margin: 0; font-size: clamp(2.875rem, 9.4vw, 8.625rem); font-weight: 900; line-height: .96; letter-spacing: -.03em; }
+/* Hero. Ohne .motion (reduzierte Bewegung / kein JS): Text, darunter das Foto. */
+.hero__content { display: grid; gap: 20px; padding-block: clamp(28px, 5vh, 64px); }
+.hero__head { position: relative; font-size: 13vw; }
+.hero__title { margin: 0; font-size: 1em; font-weight: 900; line-height: .96; letter-spacing: -.03em; }
 .hero__title > span { display: block; }
-@media (max-width: 599px) { .hero__title { font-size: 13vw; } }
 .tone-dark { color: var(--logo-dark); }
 .tone-light { color: var(--logo-light); }
+.hero__peek { position: absolute; right: 0; top: 1.02em; width: 1.8em; aspect-ratio: 1; border-radius: 50%; }
+.hero__sub { margin: 0; color: var(--navy); font-size: clamp(1.375rem, 3.1vw, 2.75rem); font-weight: 800; line-height: 1.12; letter-spacing: -.02em; text-wrap: balance; }
+.hero__side p { margin: 0 0 20px; max-width: 46ch; }
+.hero__actions { display: flex; flex-wrap: wrap; gap: 16px; }
+.hero__reveal img { width: 100%; height: 70vh; object-fit: cover; }
+.btn--light { background: var(--white); color: var(--navy); }
+
+@media (max-width: 1023px) { .hero__call { display: none; } } /* Anrufleiste ist immer sichtbar */
+@media (min-width: 600px) {
+  .hero__head { font-size: clamp(3.5rem, min(9.4vw, 19vh), 8.625rem); }
+  .hero__peek { top: -.12em; width: 1.3em; }
+}
+@media (min-width: 900px) {
+  .hero__content { grid-template-columns: 1.25fr 1fr; column-gap: clamp(40px, 7vw, 112px); align-items: end; }
+  .hero__head { grid-column: 1 / -1; }
+}
+
+.motion .hero { height: 210vh; height: 210svh; }
+.motion .hero__stage {
+  --stage: calc(100svh - var(--nav-h) - var(--bar-h));
+  position: sticky; top: var(--nav-h); display: grid; min-height: var(--stage); overflow: hidden;
+}
+.motion .hero__content { width: 100%; grid-template-rows: 1fr; }
+.hero__head { align-self: start; }
+.motion .hero__actions { position: relative; z-index: 3; }
+.motion .hero__reveal { position: absolute; inset: 0; z-index: 2; display: grid; background: var(--navy); color: var(--white); pointer-events: none; clip-path: circle(0); }
+.motion .hero__reveal img { position: absolute; inset: 0; height: 100%; }
+.hero__reveal::after { content: none; }
+.motion .hero__reveal::after { content: ""; position: absolute; inset: 0; background: linear-gradient(rgb(10 28 46 / .74), rgb(10 28 46 / .5) 50%, rgb(10 28 46 / .8)); opacity: var(--shade, 0); }
+.hero__reveal .hero__content { position: relative; z-index: 1; }
+.hero__reveal .hero__title span, .hero__reveal .hero__sub { color: var(--white); }
+.hero__reveal .hero__actions { visibility: hidden; }
 
 /* Mobile Anrufleiste */
 .callbar { display: none; }
