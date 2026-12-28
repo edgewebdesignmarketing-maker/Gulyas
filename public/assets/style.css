@@ -124,6 +124,26 @@ ul { margin: 0; padding: 0; list-style: none; }
 .hero__reveal .hero__title span, .hero__reveal .hero__sub { color: var(--white); }
 .hero__reveal .hero__actions { visibility: hidden; }
 
+/* Google-Bewertung */
+.trust { background: var(--mist); }
+.trust__row { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; padding-block: 28px; }
+.trust__google { width: 44px; height: 44px; }
+.trust__score { color: var(--navy); font-size: 3.5rem; font-weight: 900; line-height: 1; letter-spacing: -.03em; }
+.trust__stars { display: block; width: 136px; height: 24px; }
+.trust__detail p { margin: 4px 0 0; line-height: 1.3; }
+.trust__link { display: inline-flex; align-items: center; min-height: 44px; color: var(--navy); font-weight: 700; text-underline-offset: 5px; text-decoration-thickness: 2px; text-decoration-color: var(--logo-light); }
+@media (max-width: 699px) {
+  .trust__row { gap: 8px 14px; padding-block: 24px 16px; }
+  .trust__google { width: 38px; height: 38px; }
+  .trust__score { font-size: 3rem; }
+  .trust__detail { flex: 1 1 0; min-width: 136px; }
+  .trust__link { flex-basis: 100%; }
+}
+@media (min-width: 700px) {
+  .trust__row { padding-block: 36px; }
+  .trust__link { margin-left: auto; }
+}
+
 /* Mobile Anrufleiste */
 .callbar { display: none; }
 @media (max-width: 1023px) {
@@ -134,6 +154,7 @@ ul { margin: 0; padding: 0; list-style: none; }
 
 @media (hover: hover) {
   .btn:hover:not(:active) { transform: translate(-3px, -3px); box-shadow: 4px 4px 0 var(--navy), 8px 8px 0 var(--logo-light); }
+  .trust__link:hover { color: var(--logo-light); }
   .nav__links a:hover { color: var(--logo-light); }
   .nav__links a:hover::before { transform: scale(1.5); background: var(--brick); }
 }
