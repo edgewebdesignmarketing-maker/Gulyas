@@ -148,7 +148,7 @@ ul { margin: 0; padding: 0; list-style: none; }
 .section { padding-block: clamp(64px, 9vw, 128px); }
 .section--mist { background: var(--mist); }
 .section__head { display: grid; gap: 16px; margin-bottom: clamp(32px, 4vw, 56px); }
-.section__head h2, .about h2, .reviews h2, .contact h2 { margin: 0; max-width: 15em; color: var(--navy); font-size: clamp(2rem, 4.4vw, 4rem); font-weight: 900; line-height: 1.02; letter-spacing: -.03em; text-wrap: balance; }
+.section__head h2, .about h2, .reviews h2, .contact h2 { margin: 0; max-width: 15em; color: var(--navy); font-size: clamp(2rem, 3.6vw, 3.25rem); font-weight: 900; line-height: 1.02; letter-spacing: -.03em; text-wrap: balance; }
 .section__head p { margin: 0; max-width: 40ch; font-size: 1.125rem; }
 @media (min-width: 900px) { .section__head { grid-template-columns: 1fr auto; align-items: end; column-gap: 48px; } }
 
@@ -175,7 +175,7 @@ ul { margin: 0; padding: 0; list-style: none; }
 /* Über uns */
 .about { display: grid; gap: 32px; }
 .about__photo { width: 100%; }
-.about h2 { margin-bottom: 24px; font-size: clamp(2rem, 3.6vw, 3.25rem); }
+.about h2 { margin-bottom: 24px; }
 .about p { margin: 0 0 16px; max-width: 52ch; }
 .about .btn { margin-top: 16px; }
 @media (min-width: 1024px) { .about { grid-template-columns: 1.35fr 1fr; align-items: center; gap: clamp(48px, 5vw, 80px); } }
@@ -183,7 +183,6 @@ ul { margin: 0; padding: 0; list-style: none; }
 /* Bewertungen */
 .reviews { display: grid; gap: 40px; }
 .reviews__head p { margin: 20px 0 12px; max-width: 38ch; }
-.reviews h2 { font-size: clamp(2rem, 3.6vw, 3.25rem); }
 .reviews .trust__link { margin-left: 0; }
 .review { padding-block: 32px; border-top: 1px solid var(--line); }
 .review:last-child { padding-bottom: 0; }
@@ -213,7 +212,6 @@ ul { margin: 0; padding: 0; list-style: none; }
 
 /* Kontakt */
 .contact { display: grid; gap: 56px; }
-.contact h2 { font-size: clamp(2rem, 3.6vw, 3.25rem); }
 .contact__lead { margin: 20px 0 32px; max-width: 46ch; }
 .form { display: grid; gap: 20px; }
 .field label { display: block; margin-bottom: 8px; color: var(--navy); font-weight: 700; }
@@ -269,6 +267,10 @@ mark { background: #ffe08a; color: var(--ink); padding-inline: 4px; }
 .legal h1 { margin: 0 0 32px; color: var(--navy); font-size: clamp(2rem, 5vw, 4rem); font-weight: 900; line-height: 1.05; letter-spacing: -.03em; overflow-wrap: anywhere; hyphens: auto; }
 .legal h2 { margin: 40px 0 8px; color: var(--navy); font-size: 1.375rem; font-weight: 800; }
 .legal p { margin: 0 0 12px; }
+
+/* Größere Tippflächen für Telefon und E-Mail */
+.contact address a, .footer address a, .map a, .contact__phone { display: inline-flex; align-items: center; min-height: 44px; }
+.footer address { line-height: 1.6; }
 
 /* Mobile Anrufleiste */
 .callbar { display: none; }
